@@ -362,26 +362,96 @@ elif page == "Live Task Board":
 
 elif page == "Employee Overview":
 
-    st.header("Employee Overview")
+    st.header("👥 Employee Overview")
 
-    cols = st.columns(2)
+    employee_details = {
 
-    for i, emp in enumerate(employees):
+        "Project Manager": {
+            "status":"Active",
+            "tasks":8,
+            "score":98,
+            "department":"Management",
+            "current_task":"Monitoring daily operations"
+        },
 
-        with cols[i % 2]:
+        "Customer Onboarding Specialist": {
+            "status":"Active",
+            "tasks":5,
+            "score":94,
+            "department":"Customer Services",
+            "current_task":"Reviewing new client applications"
+        },
+
+        "Product Recommendation Advisor": {
+            "status":"Active",
+            "tasks":4,
+            "score":92,
+            "department":"Sales & Product Advisory",
+            "current_task":"Generating personalized product offers"
+        },
+
+        "Fraud & Security Monitor": {
+            "status":"High Activity",
+            "tasks":7,
+            "score":97,
+            "department":"Risk & Security",
+            "current_task":"Investigating suspicious transactions"
+        },
+
+        "Financial Wellness Coach": {
+            "status":"Active",
+            "tasks":3,
+            "score":91,
+            "department":"Financial Education",
+            "current_task":"Preparing customer budgeting plans"
+        },
+
+        "Loan & Credit Assistant": {
+            "status":"Active",
+            "tasks":6,
+            "score":89,
+            "department":"Credit Services",
+            "current_task":"Reviewing mortgage applications"
+        },
+
+        "Customer Support Triage": {
+            "status":"Busy",
+            "tasks":9,
+            "score":95,
+            "department":"Customer Support",
+            "current_task":"Routing high-priority requests"
+        },
+
+        "Customer Retention Strategist": {
+            "status":"Active",
+            "tasks":4,
+            "score":93,
+            "department":"Customer Retention",
+            "current_task":"Analyzing churn-risk customers"
+        }
+    }
+
+    col1, col2 = st.columns(2)
+
+    for index, employee in enumerate(employee_details):
+
+        data = employee_details[employee]
+
+        with (col1 if index % 2 == 0 else col2):
 
             st.info(f"""
-### {emp}
+### {employee}
 
-✅ Status: Active
+✅ Status: {data["status"]}
 
-⚡ Availability: Online
+🏦 Department: {data["department"]}
 
-📋 Assigned Tasks: {len(st.session_state.tasks)}
+📋 Active Tasks: {data["tasks"]}
 
-📈 Productivity Score: 95%
+📈 Productivity Score: {data["score"]}%
 
-🏦 Department: Banking Operations
+📝 Current Task:
+{data["current_task"]}
 """)
 
 # =====================================================
@@ -390,15 +460,44 @@ elif page == "Employee Overview":
 
 elif page == "Employee Performance":
 
-    st.header("🏆 Employee Performance")
+    st.header("🏆 Employee Performance Dashboard")
 
     performance = pd.DataFrame({
-        "Employee": employees,
-        "Score": [98,95,93,97,91,89,94,92]
+
+        "Employee":[
+            "Project Manager",
+            "Customer Onboarding Specialist",
+            "Product Recommendation Advisor",
+            "Fraud & Security Monitor",
+            "Financial Wellness Coach",
+            "Loan & Credit Assistant",
+            "Customer Support Triage",
+            "Customer Retention Strategist"
+        ],
+
+        "Performance Score":[
+            98,
+            94,
+            92,
+            97,
+            91,
+            89,
+            95,
+            93
+        ]
     })
 
-    st.bar_chart(
-        performance.set_index("Employee")
+    fig = px.bar(
+        performance,
+        x="Employee",
+        y="Performance Score",
+        color="Performance Score",
+        color_continuous_scale="Blues"
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
     )
 
 # =====================================================
